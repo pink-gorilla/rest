@@ -119,6 +119,28 @@
     :query-schema {s/Any s/Any}
     :produces ["application/json"]
     :consumes ["application/json"]}
+   {:route-name :product
+    :summary "get product"
+    :method :get
+    :path-parts ["/api.xro/2.0/Items/" :item-id]
+    :path-schema {:item-id s/Str}
+    :produces ["application/json"]
+    :consumes ["application/json"]}
+   {:route-name :product-create
+    :summary "creates products"
+    :method :put
+    :path-parts ["/api.xro/2.0/Items/"]
+    :body-schema {:c {:Items s/Any}}
+    :produces ["application/json"]
+    :consumes ["application/json"]}
+   {:route-name :product-update
+    :summary "updates a product"
+    :method :post
+    :path-parts ["/api.xro/2.0/Items/" :item-id]
+    :path-schema {:item-id s/Str}
+    :body-schema {:c {:Items s/Any}}
+    :produces ["application/json"]
+    :consumes ["application/json"]}
    ;; PO
    {:route-name :order-list
     :summary "list orders"
